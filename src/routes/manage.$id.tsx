@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { JOB_COLUMNS, daysLeft, type Job } from "@/lib/jobs";
 
 export const Route = createFileRoute("/manage/$id")({
-  validateSearch: (s: Record<string, unknown>) => ({ token: typeof s.token === "string" ? s.token : "" }),
+  validateSearch: (s: Record<string, unknown>) => ({ token: typeof s["token"] === "string" ? s["token"] : "" }),
   head: () => ({
     meta: [
       { title: "ניהול משרה – TOP 6" },

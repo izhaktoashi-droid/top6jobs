@@ -14,13 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      jobs: {
+        Row: {
+          city: string
+          company: string
+          created_at: string
+          education: string
+          email: string
+          id: string
+          manage_token: string
+          min_experience: number
+          refreshed_at: string
+          salary: string
+          title: string
+        }
+        Insert: {
+          city: string
+          company: string
+          created_at?: string
+          education: string
+          email: string
+          id?: string
+          manage_token?: string
+          min_experience?: number
+          refreshed_at?: string
+          salary: string
+          title: string
+        }
+        Update: {
+          city?: string
+          company?: string
+          created_at?: string
+          education?: string
+          email?: string
+          id?: string
+          manage_token?: string
+          min_experience?: number
+          refreshed_at?: string
+          salary?: string
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_job: {
+        Args: {
+          p_city: string
+          p_company: string
+          p_education: string
+          p_email: string
+          p_min_experience: number
+          p_salary: string
+          p_title: string
+        }
+        Returns: {
+          id: string
+          manage_token: string
+        }[]
+      }
+      delete_job: { Args: { p_id: string; p_token: string }; Returns: boolean }
+      refresh_job: { Args: { p_id: string; p_token: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never

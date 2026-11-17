@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "TOP6 פרסום משרות – ישירות מהמעסיקים" },
       { name: "description", content: "לוח דרושים שבו רק חברות מגייסות מפרסמות. 6 פרטים חשובים בכל משרה ושולחים קו״ח ישירות." },
-      { property: "og:title", content: "TOP 6 – משרות ישירות מהמעסיקים" },
+      { property: "og:title", content: "TOP6 – משרות ישירות מהמעסיקים" },
       { property: "og:description", content: "רק חברות מגייסות, בלי חברות השמה. 6 פרטים – והחלטה." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -47,7 +47,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-10">
           <p className="mb-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">רק מעסיקים ישירים · בלי חברות השמה</p>
           <h1 className="font-display text-4xl leading-tight md:text-6xl">6 פרטים. החלטה אחת.<br /><span className="text-primary">שולחים קו״ח ישירות.</span></h1>
-          <p className="mt-4 max-w-xl text-ink-foreground/75">כל משרה ב-TOP 6 מגיעה מהחברה שמגייסת בעצמה – עיר, תפקיד, ניסיון, שכר, חברה ולימודים. בלי עמלות, בלי מתווכים.</p>
+          <p className="mt-4 max-w-xl text-ink-foreground/75">כל משרה ב-TOP6 מגיעה מהחברה שמגייסת בעצמה – עיר, תפקיד, ניסיון, שכר, חברה ולימודים. בלי עמלות, בלי מתווכים.</p>
           <div className="mt-8 grid gap-3 rounded-2xl bg-card p-3 text-card-foreground md:grid-cols-[2fr_1fr_1fr]">
             <input className={field} placeholder="חיפוש תפקיד, חברה או לימודים" value={q} onChange={(e) => setQ(e.target.value)} />
             <select className={field} value={city} onChange={(e) => setCity(e.target.value)}>
@@ -73,7 +73,7 @@ function Index() {
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{filtered.map((j) => <JobCard key={j.id} job={j} />)}</div>
         )}
       </main>
-      <footer className="border-t py-6 text-center text-xs text-muted-foreground">TOP 6 · מודעה יורדת אוטומטית אחרי 3 חודשים ללא רענון</footer>
+      <footer className="border-t py-6 text-center text-xs text-muted-foreground">TOP6 · מודעה יורדת אוטומטית אחרי 3 חודשים ללא רענון</footer>
       {showForm && <PostForm onClose={() => setShowForm(false)} />}
     </div>
   );

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/manage/$id")({
   head: () => ({
     meta: [
       { title: "ניהול משרה – TOP6 פרסום משרות" },
-      { name: "description", content: "רענון או מחיקה של מודעת דרושים ב-TOP 6." },
+      { name: "description", content: "רענון או מחיקה של מודעת דרושים ב-TOP6." },
       { property: "og:title", content: "ניהול משרה – TOP6 פרסום משרות" },
       { property: "og:description", content: "רענון או מחיקה של מודעת דרושים." },
       { property: "og:type", content: "website" },

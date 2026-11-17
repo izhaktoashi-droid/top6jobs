@@ -1,9 +1,9 @@
 export type Job = {
   id: string; city: string; title: string; min_experience: number;
   salary: string; company: string; education: string; email: string;
-  created_at: string; refreshed_at: string;
+  created_at: string; refreshed_at: string; description: string | null;
 };
-export const JOB_COLUMNS = "id,city,title,min_experience,salary,company,education,email,created_at,refreshed_at";
+export const JOB_COLUMNS = "id,city,title,min_experience,salary,company,education,email,created_at,refreshed_at,description";
 export const EXPIRY_DAYS = 90;
 export function daysLeft(refreshedAt: string, now = Date.now()) {
   const exp = new Date(refreshedAt).getTime() + EXPIRY_DAYS * 86400000;

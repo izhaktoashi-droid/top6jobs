@@ -19,6 +19,7 @@ export type Database = {
           city: string
           company: string
           created_at: string
+          description: string | null
           education: string
           email: string
           id: string
@@ -32,6 +33,7 @@ export type Database = {
           city: string
           company: string
           created_at?: string
+          description?: string | null
           education: string
           email: string
           id?: string
@@ -45,6 +47,7 @@ export type Database = {
           city?: string
           company?: string
           created_at?: string
+          description?: string | null
           education?: string
           email?: string
           id?: string
@@ -65,6 +68,22 @@ export type Database = {
         Args: {
           p_city: string
           p_company: string
+          p_education: string
+          p_email: string
+          p_min_experience: number
+          p_salary: string
+          p_title: string
+        }
+        Returns: {
+          id: string
+          manage_token: string
+        }[]
+      }
+      create_job_v2: {
+        Args: {
+          p_city: string
+          p_company: string
+          p_description: string
           p_education: string
           p_email: string
           p_min_experience: number

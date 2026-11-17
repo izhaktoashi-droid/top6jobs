@@ -7,7 +7,7 @@ import { JOB_COLUMNS, expLabel, type Job } from "@/lib/jobs";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TOP 6 – משרות ישירות מהמעסיקים, בלי מתווכים" },
+      { title: "TOP6 פרסום משרות – ישירות מהמעסיקים" },
       { name: "description", content: "לוח דרושים שבו רק חברות מגייסות מפרסמות. 6 פרטים חשובים בכל משרה ושולחים קו״ח ישירות." },
       { property: "og:title", content: "TOP 6 – משרות ישירות מהמעסיקים" },
       { property: "og:description", content: "רק חברות מגייסות, בלי חברות השמה. 6 פרטים – והחלטה." },
@@ -41,7 +41,7 @@ function Index() {
     <div className="min-h-screen">
       <header className="bg-ink text-ink-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <span className="font-display text-2xl">TOP<span className="text-primary">6</span></span>
+          <span className="font-display text-2xl">TOP<span className="text-primary">6</span> <span className="text-base font-sans font-medium opacity-80">פרסום משרות</span></span>
           <button onClick={() => setShowForm(true)} className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">פרסום משרה בחינם</button>
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-10">
@@ -80,6 +80,7 @@ function Index() {
 }
 
 function JobCard({ job }: { job: Job }) {
+  const [open, setOpen] = useState(false);
   const rows: [string, string][] = [
     ["עיר", job.city], ["תפקיד", job.title], ["ניסיון מינימלי", expLabel(job.min_experience)],
     ["שכר מוצע", job.salary], ["חברה", job.company], ["לימודים", job.education],
@@ -98,22 +99,26 @@ function JobCard({ job }: { job: Job }) {
         className="mt-5 block rounded-lg bg-ink px-4 py-2.5 text-center text-sm font-bold text-ink-foreground hover:opacity-90">
         שליחת קו״ח: <span dir="ltr">{job.email}</span>
       </a>
+      <button onClick={() => setOpen(!open)} className="mt-2 rounded-lg border border-primary/40 px-4 py-2 text-sm font-bold text-primary hover:bg-secondary">
+        {open ? "הסתרת פרטים" : "פרטים נוספים על המשרה"}
+      </button>
+      {open && <p className="mt-3 whitespace-pre-line rounded-lg bg-muted p-3 text-sm">{job.description || "המפרסם לא הוסיף פרטים נוספים למשרה זו."}</p>}
     </article>
   );
 }
 
 function PostForm({ onClose }: { onClose: () => void }) {
   const qc = useQueryClient();
-  const [f, setF] = useState({ city: "", title: "", min_experience: "0", salary: "", company: "", education: "", email: "" });
+  const [f, setF] = useState({ city: "", title: "", min_experience: "0", salary: "", company: "", education: "", email: "", description: "" });
   const [agree, setAgree] = useState(false); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
   const [done, setDone] = useState<{ id: string; token: string } | null>(null);
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
-    const { data, error } = await supabase.rpc("create_job", {
+    const { data, error } = await supabase.rpc("create_job_v2", {
       p_city: f.city, p_title: f.title, p_min_experience: Number(f.min_experience) || 0,
-      p_salary: f.salary, p_company: f.company, p_education: f.education, p_email: f.email,
+      p_salary: f.salary, p_company: f.company, p_education: f.education, p_email: f.email, p_description: f.description,
     });
     setBusy(false);
     if (error || !data?.[0]) return setErr("לא הצלחנו לפרסם. בדקו שכל השדות מלאים והאימייל תקין.");
@@ -144,6 +149,7 @@ function PostForm({ onClose }: { onClose: () => void }) {
             <input required className={field} placeholder="5. שם החברה" value={f.company} onChange={set("company")} />
             <input required className={field} placeholder="6. לימודים נדרשים" value={f.education} onChange={set("education")} />
             <input required type="email" dir="ltr" className={field} placeholder="אימייל לקבלת קו״ח" value={f.email} onChange={set("email")} />
+            <textarea rows={4} className={field} placeholder="פרטים נוספים על המשרה (לא חובה)" value={f.description} onChange={set("description")} />
             <label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
               אני מאשר/ת שאני מפרסם/ת מטעם החברה המגייסת עצמה, ולא כחברת השמה או מתווך.</label>
             {err && <p className="text-sm text-destructive">{err}</p>}

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/manage/$id")({
   validateSearch: (s: Record<string, unknown>) => ({ token: typeof s["token"] === "string" ? s["token"] : "" }),
   head: () => ({
     meta: [
-      { title: "ניהול משרה – TOP 6" },
+      { title: "ניהול משרה – TOP6 פרסום משרות" },
       { name: "description", content: "רענון או מחיקה של מודעת דרושים ב-TOP 6." },
-      { property: "og:title", content: "ניהול משרה – TOP 6" },
+      { property: "og:title", content: "ניהול משרה – TOP6 פרסום משרות" },
       { property: "og:description", content: "רענון או מחיקה של מודעת דרושים." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

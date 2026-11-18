@@ -1,0 +1,2 @@
+export const WHATSAPP_CONTACT_PHONE = "972545363347";
+export const WHATSAPP_CONTACT_URL = `https://wa.me/${WHATSAPP_CONTACT_PHONE}?text=${encodeURIComponent('שלום, אשמח ליצור קשר לגבי TOP6 פרסום משרות.')}`;

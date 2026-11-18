@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep Israeli locality choices in a bundled, source-attributed dataset and use the shared searchable combobox for filters and publishing, so selection works without a live third-party request.
+- Keep experience options and salary formatting in shared job utilities, so publishing and displayed listings use the same units.

@@ -10,5 +10,14 @@ export function daysLeft(refreshedAt: string, now = Date.now()) {
   return Math.max(0, Math.ceil((exp - now) / 86400000));
 }
 export function expLabel(n: number) {
-  return n === 0 ? "ללא ניסיון" : n === 1 ? "שנה אחת" : `${n} שנים`;
+  return `${n} שנים`;
+}
+export const EXPERIENCE_OPTIONS = Array.from({ length: 51 }, (_, n) => n);
+export const SALARY_OPTIONS = Array.from({ length: 100 }, (_, n) => (n + 1) * 1000);
+export function salaryLabel(value: number) {
+  return `${value.toLocaleString("en-US")} ש"ח`;
+}
+export function displaySalary(value: string) {
+  const numeric = Number(value.replace(/[,₪\s]/g, "").replace(/ש["״]ח/g, ""));
+  return Number.isFinite(numeric) && numeric > 0 ? salaryLabel(numeric) : value;
 }

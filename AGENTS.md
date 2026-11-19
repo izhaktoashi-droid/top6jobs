@@ -32,3 +32,5 @@ use the editor.
 - Keep Israeli locality choices in a bundled, source-attributed dataset and use the shared searchable combobox for filters and publishing, so selection works without a live third-party request.
 - Keep experience options and salary formatting in shared job utilities, so publishing and displayed listings use the same units.
 - Use a shared wa.me contact URL for visitor-initiated WhatsApp chats; no messaging connector is needed for click-to-chat.
+- Store work-location flags alongside jobs and expose them through the public creation RPC; preserve the six main criteria as the numbered listing.
+- AI extracts a reviewable draft through a bounded public server function using streamed structured Responses output; missing facts remain blank and publication requires explicit confirmation.

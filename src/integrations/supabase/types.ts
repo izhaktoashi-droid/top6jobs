@@ -23,6 +23,8 @@ export type Database = {
           education: string
           email: string
           id: string
+          is_hybrid: boolean
+          is_remote: boolean
           manage_token: string
           min_experience: number
           refreshed_at: string
@@ -37,6 +39,8 @@ export type Database = {
           education: string
           email: string
           id?: string
+          is_hybrid?: boolean
+          is_remote?: boolean
           manage_token?: string
           min_experience?: number
           refreshed_at?: string
@@ -51,6 +55,8 @@ export type Database = {
           education?: string
           email?: string
           id?: string
+          is_hybrid?: boolean
+          is_remote?: boolean
           manage_token?: string
           min_experience?: number
           refreshed_at?: string
@@ -86,6 +92,24 @@ export type Database = {
           p_description: string
           p_education: string
           p_email: string
+          p_min_experience: number
+          p_salary: string
+          p_title: string
+        }
+        Returns: {
+          id: string
+          manage_token: string
+        }[]
+      }
+      create_job_v3: {
+        Args: {
+          p_city: string
+          p_company: string
+          p_description: string
+          p_education: string
+          p_email: string
+          p_is_hybrid: boolean
+          p_is_remote: boolean
           p_min_experience: number
           p_salary: string
           p_title: string

@@ -82,6 +82,9 @@
 .shape-three { width: 90px; height: 90px; left: -35px; top: 240px; transform: rotate(40deg); animation-delay: -16s; }
 .art-six { position: absolute; left: 12%; top: 5px; font-family: var(--font-display); font-size: 310px; line-height: 1; color: var(--art-type); }
 .job-card { border-top: 3px solid var(--primary); transition: transform 200ms ease, box-shadow 200ms ease; }
+.job-card:nth-child(3n + 2) { border-top-color: var(--ink); }
+.job-card:nth-child(3n) { border-top-color: var(--accent); }
+input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; }
 .job-card:hover { transform: translateY(-3px); }
 @keyframes drift { to { translate: 16px 22px; rotate: 12deg; } }
 @media (max-width: 640px) {

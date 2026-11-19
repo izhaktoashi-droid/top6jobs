@@ -4,3 +4,6 @@
 - [x] Verify selection and publishing flow, tests, and mobile layout.
 - [ ] Email the recruiter the management link instead of displaying it — blocked until an owned sender domain is configured.
 - [x] Add and verify the header WhatsApp contact link.
+- [x] Refresh copy for free posting by everyone and polish presentation.
+- [x] Store and display hybrid/remote work selections.
+- [x] Add AI text-to-draft filling and verify a real publishing flow.

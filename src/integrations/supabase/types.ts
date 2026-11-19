@@ -65,6 +65,21 @@ export type Database = {
         }
         Relationships: []
       }
+      site_stats: {
+        Row: {
+          id: number
+          site_visits: number
+        }
+        Insert: {
+          id?: number
+          site_visits?: number
+        }
+        Update: {
+          id?: number
+          site_visits?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -120,6 +135,7 @@ export type Database = {
         }[]
       }
       delete_job: { Args: { p_id: string; p_token: string }; Returns: boolean }
+      increment_site_visit: { Args: never; Returns: number }
       refresh_job: { Args: { p_id: string; p_token: string }; Returns: string }
     }
     Enums: {

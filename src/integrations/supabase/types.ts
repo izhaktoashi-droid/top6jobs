@@ -67,14 +67,17 @@ export type Database = {
       }
       site_stats: {
         Row: {
+          cv_contact_clicks: number
           id: number
           site_visits: number
         }
         Insert: {
+          cv_contact_clicks?: number
           id?: number
           site_visits?: number
         }
         Update: {
+          cv_contact_clicks?: number
           id?: number
           site_visits?: number
         }
@@ -135,6 +138,10 @@ export type Database = {
         }[]
       }
       delete_job: { Args: { p_id: string; p_token: string }; Returns: boolean }
+      increment_cv_contact_click: {
+        Args: { p_job_id: string }
+        Returns: number
+      }
       increment_site_visit: { Args: never; Returns: number }
       refresh_job: { Args: { p_id: string; p_token: string }; Returns: string }
     }

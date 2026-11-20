@@ -7,3 +7,4 @@
 - [x] Refresh copy for free posting by everyone and polish presentation.
 - [x] Store and display hybrid/remote work selections.
 - [x] Add AI text-to-draft filling and verify a real publishing flow.
+- [x] Count CV-contact button clicks and reveal the email only after clicking; verify persistence and mobile display.

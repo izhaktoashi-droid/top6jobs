@@ -34,3 +34,4 @@ use the editor.
 - Use a shared wa.me contact URL for visitor-initiated WhatsApp chats; no messaging connector is needed for click-to-chat.
 - Store work-location flags alongside jobs and expose them through the public creation RPC; preserve the six main criteria as the numbered listing.
 - AI extracts a reviewable draft through a bounded public server function using streamed structured Responses output; missing facts remain blank and publication requires explicit confirmation.
+- Reveal job email through the shared JobContact control and record interest with the active-job-only counter RPC; contact stays accessible if counting fails, and clicks are not confirmed applications.

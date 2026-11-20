@@ -29,6 +29,13 @@
       "when": 1795075968575,
       "tag": "0003_add_site_stats_visit_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795157009323,
+      "tag": "0004_add_cv_contact_click_counter",
+      "breakpoints": true
     }
   ]
 }

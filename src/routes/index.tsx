@@ -8,6 +8,7 @@ import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, 
 
 import { Button } from "@/components/ui/button";
 import { CityCombobox } from "@/components/city-combobox";
+import { JobContact } from "@/components/job-contact";
 import { WHATSAPP_CONTACT_URL } from "@/lib/contact";
 import { ArrowLeft, BriefcaseBusiness, ChevronDown, Mail, Plus, Search, X, Sparkles, Check, House, Laptop } from "lucide-react";
 
@@ -40,6 +41,14 @@ function Index() {
   const [showForm, setShowForm] = useState(false);
   const [startAI, setStartAI] = useState(false);
   const qc = useQueryClient();
+  const { data: contactClicks = 0 } = useQuery({
+    queryKey: ["cv-contact-clicks"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("site_stats").select("cv_contact_clicks").eq("id", 1).single();
+      if (error) throw error;
+      return data.cv_contact_clicks;
+    },
+  });
   const { data: visits = 0 } = useQuery({
     queryKey: ["site-stats"],
     queryFn: async () => {
@@ -107,10 +116,12 @@ function Index() {
       </main>
       <footer className="border-t py-6 text-center text-xs text-muted-foreground">
         <p>TOP6 · מודעה יורדת אוטומטית אחרי 3 חודשים ללא רענון</p>
-        <p className="mt-2 flex items-center justify-center gap-3 text-sm font-medium text-foreground">
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-3 px-5 text-sm font-medium text-foreground">
           <span><span className="font-bold text-primary">{jobs.length}</span> משרות באתר</span>
           <span aria-hidden="true">·</span>
           <span><span className="font-bold text-primary">{visits.toLocaleString("he-IL")}</span> כניסות לאתר מאז ההקמה</span>
+          <span aria-hidden="true">·</span>
+          <span><span className="font-bold text-primary">{contactClicks.toLocaleString("he-IL")}</span> לחיצות על שליחת קו״ח</span>
         </p>
       </footer>
       {showForm && <PostForm startAI={startAI} onClose={() => setShowForm(false)} />}
@@ -135,11 +146,7 @@ function JobCard({ job }: { job: Job }) {
           </li>
         ))}
       </ol>
-      <Button asChild variant="secondary" className="mt-5 h-auto min-h-11 whitespace-normal bg-ink py-2.5 text-ink-foreground hover:bg-ink/90"><a href={`mailto:${job.email}?subject=${encodeURIComponent("קורות חיים – " + job.title)}`}
-        className="flex flex-wrap justify-center break-all text-center">
-        <Mail />
-        שליחת קו״ח: <span dir="ltr">{job.email}</span>
-      </a></Button>
+      <JobContact job={job} />
       <Button variant="outline" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-2 h-11 text-primary">
         {open ? "הסתרת פרטים" : "פרטים נוספים על המשרה"}<ChevronDown className={open ? "rotate-180" : ""} />
       </Button>

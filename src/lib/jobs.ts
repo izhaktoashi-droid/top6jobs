@@ -19,6 +19,22 @@ export function salaryLabel(value: number) {
   return `${value.toLocaleString("en-US")} ש"ח`;
 }
 export function displaySalary(value: string) {
-  const numeric = Number(value.replace(/[,₪\s]/g, "").replace(/ש["״]ח/g, ""));
+  const numeric = salaryValue(value);
   return Number.isFinite(numeric) && numeric > 0 ? salaryLabel(numeric) : value;
+}
+export function salaryValue(value: string) {
+  return Number(value.replace(/[,₪\s]/g, "").replace(/ש["״]ח/g, ""));
+}
+export const SALARY_RANGES = [
+  { id: "under-10000", label: 'פחות מ־10,000 ש״ח', min: 0, max: 10000 },
+  { id: "10000-15000", label: '10,000–14,999 ש״ח', min: 10000, max: 15000 },
+  { id: "15000-20000", label: '15,000–19,999 ש״ח', min: 15000, max: 20000 },
+  { id: "20000-30000", label: '20,000–29,999 ש״ח', min: 20000, max: 30000 },
+  { id: "30000-plus", label: '30,000 ש״ח ומעלה', min: 30000, max: Infinity },
+];
+export function matchesSalaryRange(salary: string, rangeId: string) {
+  if (!rangeId) return true;
+  const range = SALARY_RANGES.find((r) => r.id === rangeId);
+  const value = salaryValue(salary);
+  return !!range && Number.isFinite(value) && value > 0 && value >= range.min && value < range.max;
 }

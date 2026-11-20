@@ -1,11 +1,29 @@
 import { describe, it, expect } from "vitest";
-import { daysLeft, expLabel, salaryLabel, displaySalary, SALARY_OPTIONS } from "@/lib/jobs";
+import { daysLeft, expLabel, salaryLabel, displaySalary, SALARY_OPTIONS, matchesSalaryRange } from "@/lib/jobs";
 import { ISRAEL_LOCALITIES } from "@/lib/israel-localities";
 describe("job expiry", () => {
   it("expires 90 days (3 months) after last refresh", () => {
     const now = Date.parse("2026-01-01T00:00:00Z");
     expect(daysLeft("2026-01-01T00:00:00Z", now)).toBe(90);
     expect(daysLeft("2025-10-01T00:00:00Z", now)).toBe(0);
+  });
+});
+describe("salary filtering", () => {
+  it("filters salaries in shekels with non-overlapping boundaries", () => {
+    expect(matchesSalaryRange('9,000 ש״ח', "under-10000")).toBe(true);
+    expect(matchesSalaryRange('10,000 ש"ח', "under-10000")).toBe(false);
+    expect(matchesSalaryRange("10000 ₪", "10000-15000")).toBe(true);
+    expect(matchesSalaryRange("15000", "10000-15000")).toBe(false);
+    expect(matchesSalaryRange("15000", "15000-20000")).toBe(true);
+    expect(matchesSalaryRange("20000", "15000-20000")).toBe(false);
+    expect(matchesSalaryRange("20000", "20000-30000")).toBe(true);
+    expect(matchesSalaryRange("30000", "20000-30000")).toBe(false);
+    expect(matchesSalaryRange("30000", "30000-plus")).toBe(true);
+  });
+  it("does not classify missing or nonnumeric salaries as a salary range", () => {
+    expect(matchesSalaryRange("", "under-10000")).toBe(false);
+    expect(matchesSalaryRange("לפי ניסיון", "under-10000")).toBe(false);
+    expect(matchesSalaryRange("לפי ניסיון", "")).toBe(true);
   });
 });
 describe("job posting values", () => {

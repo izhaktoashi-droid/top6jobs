@@ -8,3 +8,4 @@
 - [x] Store and display hybrid/remote work selections.
 - [x] Add AI text-to-draft filling and verify a real publishing flow.
 - [x] Count CV-contact button clicks and reveal the email only after clicking; verify persistence and mobile display.
+- [ ] Put north/center/south first in location search and replace experience filtering with salary ranges; verify combined filtering.

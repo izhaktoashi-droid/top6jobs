@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { fillJobWithAI } from "@/lib/job-ai.functions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, SALARY_OPTIONS, type Job } from "@/lib/jobs";
 
@@ -39,6 +39,22 @@ function Index() {
   const [q, setQ] = useState(""); const [city, setCity] = useState(""); const [maxExp, setMaxExp] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [startAI, setStartAI] = useState(false);
+  const qc = useQueryClient();
+  const { data: visits = 0 } = useQuery({
+    queryKey: ["site-stats"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("site_stats").select("site_visits").eq("id", 1).single();
+      if (error) throw error;
+      return data.site_visits;
+    },
+  });
+  useEffect(() => {
+    if (sessionStorage.getItem("top6_visit_counted")) return;
+    sessionStorage.setItem("top6_visit_counted", "1");
+    supabase.rpc("increment_site_visit").then(({ data }) => {
+      if (typeof data === "number") qc.setQueryData(["site-stats"], data);
+    });
+  }, [qc]);
   const filtered = jobs.filter((j) =>
     (!q || `${j.title} ${j.company} ${j.education}`.includes(q)) &&
     (!city || j.city === city) &&
@@ -89,7 +105,14 @@ function Index() {
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{filtered.map((j) => <JobCard key={j.id} job={j} />)}</div>
         )}
       </main>
-      <footer className="border-t py-6 text-center text-xs text-muted-foreground">TOP6 · מודעה יורדת אוטומטית אחרי 3 חודשים ללא רענון</footer>
+      <footer className="border-t py-6 text-center text-xs text-muted-foreground">
+        <p>TOP6 · מודעה יורדת אוטומטית אחרי 3 חודשים ללא רענון</p>
+        <p className="mt-2 flex items-center justify-center gap-3 text-sm font-medium text-foreground">
+          <span><span className="font-bold text-primary">{jobs.length}</span> משרות באתר</span>
+          <span aria-hidden="true">·</span>
+          <span><span className="font-bold text-primary">{visits.toLocaleString("he-IL")}</span> כניסות לאתר מאז ההקמה</span>
+        </p>
+      </footer>
       {showForm && <PostForm startAI={startAI} onClose={() => setShowForm(false)} />}
     </div>
   );

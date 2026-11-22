@@ -10,6 +10,7 @@ import { matchesLocation } from "@/lib/israel-regions";
 import { Button } from "@/components/ui/button";
 import { CityCombobox } from "@/components/city-combobox";
 import { JobContact } from "@/components/job-contact";
+import { BackgroundArt } from "@/components/background-art";
 import { WHATSAPP_CONTACT_URL } from "@/lib/contact";
 import { ArrowLeft, BriefcaseBusiness, ChevronDown, Mail, Plus, Search, X, Sparkles, Check, House, Laptop } from "lucide-react";
 
@@ -71,9 +72,9 @@ function Index() {
     matchesSalaryRange(j.salary, salaryRange));
 
   return (
-    <div className="min-h-screen">
+    <div className="site-canvas relative isolate min-h-screen">
+      <BackgroundArt />
       <header className="masthead relative isolate overflow-hidden border-b">
-        <div aria-hidden="true" className="motion-art"><div className="shape shape-one" /><div className="shape shape-two" /><div className="shape shape-three" /><span className="art-six">6</span></div>
         <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5">
           <span className="flex items-center gap-2 font-display text-xl"><BriefcaseBusiness className="text-primary" /> TOP6</span>
           <div className="flex flex-wrap items-center gap-2">

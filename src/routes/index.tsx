@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { fillJobWithAI } from "@/lib/job-ai.functions";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, SALARY_OPTIONS, type Job } from "@/lib/jobs";
+import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, SALARY_OPTIONS, SALARY_RANGES, matchesSalaryRange, type Job } from "@/lib/jobs";
+import { matchesLocation } from "@/lib/israel-regions";
 
 import { Button } from "@/components/ui/button";
 import { CityCombobox } from "@/components/city-combobox";
@@ -37,7 +38,7 @@ function Index() {
       return data as Job[];
     },
   });
-  const [q, setQ] = useState(""); const [city, setCity] = useState(""); const [maxExp, setMaxExp] = useState("");
+  const [q, setQ] = useState(""); const [city, setCity] = useState(""); const [salaryRange, setSalaryRange] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [startAI, setStartAI] = useState(false);
   const qc = useQueryClient();
@@ -66,8 +67,8 @@ function Index() {
   }, [qc]);
   const filtered = jobs.filter((j) =>
     (!q || `${j.title} ${j.company} ${j.education}`.includes(q)) &&
-    (!city || j.city === city) &&
-    (maxExp === "" || j.min_experience <= Number(maxExp)));
+    matchesLocation(j.city, city) &&
+    matchesSalaryRange(j.salary, salaryRange));
 
   return (
     <div className="min-h-screen">
@@ -94,10 +95,9 @@ function Index() {
           <div className="mt-7 grid items-center gap-3 border-t border-border pt-5 md:grid-cols-[2fr_1fr_1fr]">
             <div className="relative"><Search className="absolute right-3 top-3 h-5 w-5 text-primary" /><input aria-label="חיפוש משרות" className={`${field} h-11 pr-10`} placeholder="חיפוש תפקיד, חברה או לימודים" value={q} onChange={(e) => setQ(e.target.value)} /></div>
             <CityCombobox value={city} onChange={setCity} all />
-            <select aria-label="סינון לפי ניסיון" className={`${field} h-11`} value={maxExp} onChange={(e) => setMaxExp(e.target.value)}>
-              <option value="">כל רמות הניסיון</option>
-              <option value="0">ללא ניסיון</option><option value="1">עד שנה</option><option value="2">עד שנתיים</option>
-              <option value="3">עד 3 שנים</option><option value="5">עד 5 שנים</option>
+            <select aria-label="סינון לפי טווח שכר" className={`${field} h-11`} value={salaryRange} onChange={(e) => setSalaryRange(e.target.value)}>
+              <option value="">כל טווחי השכר</option>
+              {SALARY_RANGES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
             </select>
           </div>
         </div>

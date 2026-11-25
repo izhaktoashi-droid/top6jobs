@@ -37,3 +37,5 @@ use the editor.
 - Reveal job email through the shared JobContact control and record interest with the active-job-only counter RPC; contact stays accessible if counting fails, and clicks are not confirmed applications.
 - Filter regions with the bundled CBS district map (North/Haifa: north; Southern: south; remaining districts: center), and share non-overlapping salary ranges in job utilities so filters work offline without changing publishing fields.
 - Keep decorative background artwork in BackgroundArt with token-based CSS transforms, no pointer events, and a reduced-motion fallback so animation never obstructs job interactions.
+- Keep administrator roles in protected user_roles; authenticate personal-area server functions, check roles before deletion, and enforce matching database policies so clients cannot self-promote or bypass removal permissions.
+- Keep one root account-session listener and a client-only authenticated layout; clear protected query data on sign-out to prevent stale account access.

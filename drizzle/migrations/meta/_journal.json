@@ -43,6 +43,13 @@
       "when": 1795588849288,
       "tag": "0005_job_edit_and_phone",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795590151719,
+      "tag": "0006_administrator_job_management",
+      "breakpoints": true
     }
   ]
 }

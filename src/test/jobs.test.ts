@@ -43,3 +43,11 @@ describe("job posting values", () => {
     expect(displaySalary("15000 ₪")).toBe('15,000 ש"ח');
   });
 });
+describe("poster mobile", () => {
+  it("accepts Israeli mobiles and rejects others", async () => {
+    const { normalizeIsraeliMobile } = await import("@/lib/jobs");
+    expect(normalizeIsraeliMobile("054-536-3347")).toBe("972545363347");
+    expect(normalizeIsraeliMobile("+972 54 536 3347")).toBe("972545363347");
+    expect(normalizeIsraeliMobile("03-1234567")).toBe("");
+  });
+});

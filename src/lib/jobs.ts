@@ -38,3 +38,9 @@ export function matchesSalaryRange(salary: string, rangeId: string) {
   const value = salaryValue(salary);
   return !!range && Number.isFinite(value) && value > 0 && value >= range.min && value < range.max;
 }
+/** Normalizes an Israeli mobile number (05X-XXXXXXX or +9725X...) to 9725XXXXXXXX; returns "" if invalid. */
+export function normalizeIsraeliMobile(input: string) {
+  const d = input.replace(/\D/g, "");
+  const n = d.startsWith("972") ? d : d.startsWith("05") ? `972${d.slice(1)}` : d;
+  return /^9725\d{8}$/.test(n) ? n : "";
+}

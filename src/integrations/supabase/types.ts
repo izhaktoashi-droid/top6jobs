@@ -27,6 +27,7 @@ export type Database = {
           is_remote: boolean
           manage_token: string
           min_experience: number
+          poster_phone: string | null
           refreshed_at: string
           salary: string
           title: string
@@ -43,6 +44,7 @@ export type Database = {
           is_remote?: boolean
           manage_token?: string
           min_experience?: number
+          poster_phone?: string | null
           refreshed_at?: string
           salary: string
           title: string
@@ -59,6 +61,7 @@ export type Database = {
           is_remote?: boolean
           manage_token?: string
           min_experience?: number
+          poster_phone?: string | null
           refreshed_at?: string
           salary?: string
           title?: string
@@ -137,6 +140,25 @@ export type Database = {
           manage_token: string
         }[]
       }
+      create_job_v4: {
+        Args: {
+          p_city: string
+          p_company: string
+          p_description: string
+          p_education: string
+          p_email: string
+          p_is_hybrid: boolean
+          p_is_remote: boolean
+          p_min_experience: number
+          p_phone: string
+          p_salary: string
+          p_title: string
+        }
+        Returns: {
+          id: string
+          manage_token: string
+        }[]
+      }
       delete_job: { Args: { p_id: string; p_token: string }; Returns: boolean }
       increment_cv_contact_click: {
         Args: { p_job_id: string }
@@ -144,6 +166,23 @@ export type Database = {
       }
       increment_site_visit: { Args: never; Returns: number }
       refresh_job: { Args: { p_id: string; p_token: string }; Returns: string }
+      update_job: {
+        Args: {
+          p_city: string
+          p_company: string
+          p_description: string
+          p_education: string
+          p_email: string
+          p_id: string
+          p_is_hybrid: boolean
+          p_is_remote: boolean
+          p_min_experience: number
+          p_salary: string
+          p_title: string
+          p_token: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

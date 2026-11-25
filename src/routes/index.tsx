@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { fillJobWithAI } from "@/lib/job-ai.functions";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, SALARY_OPTIONS, SALARY_RANGES, matchesSalaryRange, type Job } from "@/lib/jobs";
+import { JOB_COLUMNS, expLabel, displaySalary, salaryLabel, EXPERIENCE_OPTIONS, SALARY_OPTIONS, SALARY_RANGES, matchesSalaryRange, normalizeIsraeliMobile, type Job } from "@/lib/jobs";
 import { matchesLocation } from "@/lib/israel-regions";
 
 import { Button } from "@/components/ui/button";
@@ -134,7 +134,7 @@ function JobCard({ job }: { job: Job }) {
   const [open, setOpen] = useState(false);
   const rows: [string, string][] = [
     ["עיר", job.city], ["תפקיד", job.title], ["ניסיון מינימלי", expLabel(job.min_experience)],
-    ["שכר מוצע", displaySalary(job.salary)], ["חברה", job.company], ["לימודים", job.education],
+    ["יעד שכר חודשי", displaySalary(job.salary)], ["חברה", job.company], ["לימודים", job.education],
   ];
   return (
     <article className="job-card flex flex-col rounded-lg border bg-card p-5 shadow-card">
@@ -163,7 +163,7 @@ function PostForm({ onClose, startAI }: { onClose: () => void; startAI: boolean 
   const [aiBusy, setAiBusy] = useState(false);
   const [aiNotice, setAiNotice] = useState("");
   const qc = useQueryClient();
-  const [f, setF] = useState({ city: "", title: "", min_experience: "0", salary: "", company: "", education: "", email: "", description: "", is_hybrid: false, is_remote: false });
+  const [f, setF] = useState({ city: "", title: "", min_experience: "0", salary: "", company: "", education: "", email: "", description: "", is_hybrid: false, is_remote: false, phone: "" });
   const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
   const [done, setDone] = useState<{ id: string; token: string } | null>(null);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
@@ -173,7 +173,7 @@ function PostForm({ onClose, startAI }: { onClose: () => void; startAI: boolean 
     try {
       const result = await fillAI({ data: { text: aiText } });
       if (!result.draft) { setErr(result.error || "לא התקבלו פרטי משרה."); return; }
-      setF(result.draft); setAiOpen(false);
+      setF({ ...result.draft, phone: f.phone }); setAiOpen(false);
       setAiNotice("הפרטים מוכנים לבדיקה. יש להשלים שדות חסרים ולאשר את הפרסום.");
     } catch { setErr("מילוי AI לא הושלם. אפשר לנסות שוב או להמשיך ידנית."); }
     finally { setAiBusy(false); }
@@ -182,10 +182,12 @@ function PostForm({ onClose, startAI }: { onClose: () => void; startAI: boolean 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setErr("");
     if (!f.city) return setErr("יש לבחור עיר או יישוב מהרשימה.");
+    const phone = normalizeIsraeliMobile(f.phone);
+    if (!phone) return setErr("יש להזין מספר נייד ישראלי תקין עם וואטסאפ.");
     setBusy(true);
-    const { data, error } = await supabase.rpc("create_job_v3", {
+    const { data, error } = await supabase.rpc("create_job_v4", {
       p_city: f.city, p_title: f.title, p_min_experience: Number(f.min_experience) || 0,
-      p_salary: salaryLabel(Number(f.salary)), p_company: f.company, p_education: f.education, p_email: f.email, p_description: f.description, p_is_hybrid: f.is_hybrid, p_is_remote: f.is_remote,
+      p_salary: salaryLabel(Number(f.salary)), p_company: f.company, p_education: f.education, p_email: f.email, p_description: f.description, p_is_hybrid: f.is_hybrid, p_is_remote: f.is_remote, p_phone: phone,
     });
     setBusy(false);
     if (error || !data?.[0]) return setErr("לא הצלחנו לפרסם. בדקו שכל השדות מלאים והאימייל תקין.");
@@ -199,7 +201,7 @@ function PostForm({ onClose, startAI }: { onClose: () => void; startAI: boolean 
         {done ? (
           <div className="space-y-4">
             <h3 className="font-display text-2xl">המשרה פורסמה!</h3>
-            <p className="text-sm">שמרו את הקישור הזה – דרכו מרעננים את המודעה (אחרת תרד אחרי 3 חודשים) או מוחקים אותה:</p>
+            <p className="text-sm">שמרו את הקישור הזה – דרכו עורכים, מרעננים (אחרת המודעה תרד אחרי 3 חודשים) או מוחקים את המודעה:</p>
             <Link to="/manage/$id" params={{ id: done.id }} search={{ token: done.token }} className="block break-all rounded-lg bg-muted p-3 text-sm font-medium text-primary underline" dir="ltr">
               {typeof window !== "undefined" ? `${window.location.origin}/manage/${done.id}?token=${done.token}` : ""}
             </Link>
@@ -215,10 +217,11 @@ function PostForm({ onClose, startAI }: { onClose: () => void; startAI: boolean 
             <input required className={field} placeholder="2. תפקיד" value={f.title} onChange={set("title")} />
             <label className="block text-xs text-muted-foreground">3. שנות ניסיון מינימליות
               <select aria-label="שנות ניסיון מינימליות" required className={field} value={f.min_experience} onChange={set("min_experience")}><option value="" disabled>בחירת ניסיון</option>{EXPERIENCE_OPTIONS.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
-            <label className="block text-xs text-muted-foreground">4. שכר מוצע<select aria-label="שכר מוצע" required className={field} value={f.salary} onChange={set("salary")}><option value="" disabled>בחירת שכר</option>{SALARY_OPTIONS.map((n) => <option key={n} value={n}>{salaryLabel(n)}</option>)}</select></label>
+            <label className="block text-xs text-muted-foreground">4. יעד שכר חודשי<select aria-label="יעד שכר חודשי" required className={field} value={f.salary} onChange={set("salary")}><option value="" disabled>בחירת שכר</option>{SALARY_OPTIONS.map((n) => <option key={n} value={n}>{salaryLabel(n)}</option>)}</select></label>
             <input required className={field} placeholder="5. שם החברה" value={f.company} onChange={set("company")} />
             <input required className={field} placeholder="6. לימודים נדרשים" value={f.education} onChange={set("education")} />
             <input required type="email" dir="ltr" className={field} placeholder="אימייל לקבלת קו״ח" value={f.email} onChange={set("email")} />
+            <input required type="tel" dir="ltr" inputMode="tel" aria-label="נייד עם וואטסאפ" className={field} placeholder="נייד עם וואטסאפ (לא מוצג באתר)" value={f.phone} onChange={set("phone")} />
             <textarea rows={4} className={field} placeholder="פרטים נוספים על המשרה (לא חובה)" value={f.description} onChange={set("description")} />
             <div className="flex flex-wrap gap-3 border-t pt-3">
               <label className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm"><input type="checkbox" aria-label="עבודה היברידית" checked={f.is_hybrid} onChange={(e) => setF({ ...f, is_hybrid: e.target.checked })} /><Laptop className="size-4 text-primary" />עבודה היברידית</label>

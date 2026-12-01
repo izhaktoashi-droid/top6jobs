@@ -1,6 +1,6 @@
 # Tasks
-- [ ] Add secure personal area and verify administrator job removal.
-- [ ] Grant the owner's administrator role — waiting for their sign-in email and a verified account.
+- [x] Add secure personal area and verify administrator job removal.
+- [x] Grant the owner administrator role.
 - [x] Add sourced Israeli locality comboboxes and numeric experience/salary choices.
 - [x] Refresh TOP6 presentation, wording, and subtle motion.
 - [x] Verify selection and publishing flow, tests, and mobile layout.
